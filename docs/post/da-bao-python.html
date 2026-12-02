@@ -27,7 +27,7 @@
 <meta property="og:url" content="https://Aloner63.github.io/post/da-bao-python.html">
 <meta property="og:image" content="https://raw.githubusercontent.com/Aloner63/mymm/typora/typora/1340761045.jpeg">
 <title>打包python</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
 
 
 </head>
@@ -133,27 +133,28 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <p>1，首先在 ThymomaSegmentationApp 类中添加图标设置:</p>
 <p>（程序运行时，显示在头部）</p>
 <p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/Aloner63/mymm/typora/typora/image-20250118204903403.png"><img src="https://raw.githubusercontent.com/Aloner63/mymm/typora/typora/image-20250118204903403.png" alt="" style="max-width: 100%;"></a></p>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># thymoma_segmentation_app.py</span>
-<span class="pl-k">from</span> <span class="pl-v">PyQt5</span>.<span class="pl-v">QtGui</span> <span class="pl-k">import</span> <span class="pl-v">QIcon</span>
-<span class="pl-k">from</span> <span class="pl-v">PyQt5</span>.<span class="pl-v">QtWidgets</span> <span class="pl-k">import</span> <span class="pl-v">QMainWindow</span>, <span class="pl-v">QPushButton</span>, <span class="pl-v">QVBoxLayout</span>, <span class="pl-v">QHBoxLayout</span>, <span class="pl-v">QWidget</span>, <span class="pl-v">QFileDialog</span>, <span class="pl-v">QLabel</span>, <span class="pl-v">QProgressBar</span>
+<pre lang="python" class="notranslate"><code class="notranslate"># thymoma_segmentation_app.py
+from PyQt5.QtGui import QIcon
+from PyQt5.QtWidgets import QMainWindow, QPushButton, QVBoxLayout, QHBoxLayout, QWidget, QFileDialog, QLabel, QProgressBar
 
-<span class="pl-k">class</span> <span class="pl-v">ThymomaSegmentationApp</span>(<span class="pl-v">QMainWindow</span>):
-    <span class="pl-k">def</span> <span class="pl-en">__init__</span>(<span class="pl-s1">self</span>):
-        <span class="pl-en">super</span>().<span class="pl-c1">__init__</span>()
-        <span class="pl-s1">self</span>.<span class="pl-c1">output_dir</span> <span class="pl-c1">=</span> <span class="pl-c1">None</span>
-        <span class="pl-s1">self</span>.<span class="pl-c1">image_files</span> <span class="pl-c1">=</span> []
-        <span class="pl-s1">self</span>.<span class="pl-c1">current_index</span> <span class="pl-c1">=</span> <span class="pl-c1">0</span>
-        <span class="pl-s1">self</span>.<span class="pl-c1">zoom_factor</span> <span class="pl-c1">=</span> <span class="pl-c1">1.0</span>
+class ThymomaSegmentationApp(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.output_dir = None
+        self.image_files = []
+        self.current_index = 0
+        self.zoom_factor = 1.0
         
-        <span class="pl-c"># 设置应用程序图标</span>
-        <span class="pl-s1">icon_path</span> <span class="pl-c1">=</span> <span class="pl-s">"path/to/your/icon.ico"</span>  <span class="pl-c"># 替换为您的图标路径</span>
-        <span class="pl-s1">self</span>.<span class="pl-c1">setWindowIcon</span>(<span class="pl-en">QIcon</span>(<span class="pl-s1">icon_path</span>))  <span class="pl-c"># 设置窗口图标</span>
+        # 设置应用程序图标
+        icon_path = "path/to/your/icon.ico"  # 替换为您的图标路径
+        self.setWindowIcon(QIcon(icon_path))  # 设置窗口图标
         
-        <span class="pl-s1">self</span>.<span class="pl-c1">initUI</span>()
-        <span class="pl-s1">self</span>.<span class="pl-c1">loadModel</span>()
+        self.initUI()
+        self.loadModel()
 
-    <span class="pl-k">def</span> <span class="pl-en">initUI</span>(<span class="pl-s1">self</span>):
-        <span class="pl-c"># 现有的 initUI 代码...</span></pre></div>
+    def initUI(self):
+        # 现有的 initUI 代码...
+</code></pre>
 <p>2，在打包时设置图标:</p>
 <pre class="notranslate"><code class="notranslate">pyinstaller --name=ThymomaSegmentation ^
             --windowed ^
@@ -163,59 +164,62 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </code></pre>
 <p>3，在主程序入口点设置任务栏图标:</p>
 <p>（保证任务栏显示图标）</p>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># main.py</span>
-<span class="pl-k">import</span> <span class="pl-s1">sys</span>
-<span class="pl-k">import</span> <span class="pl-s1">ctypes</span>
-<span class="pl-k">from</span> <span class="pl-v">PyQt5</span>.<span class="pl-v">QtWidgets</span> <span class="pl-k">import</span> <span class="pl-v">QApplication</span>
-<span class="pl-k">from</span> <span class="pl-v">PyQt5</span>.<span class="pl-v">QtGui</span> <span class="pl-k">import</span> <span class="pl-v">QIcon</span>
-<span class="pl-k">from</span> <span class="pl-s1">thymoma_segmentation_app</span> <span class="pl-k">import</span> <span class="pl-v">ThymomaSegmentationApp</span>
+<pre lang="python" class="notranslate"><code class="notranslate"># main.py
+import sys
+import ctypes
+from PyQt5.QtWidgets import QApplication
+from PyQt5.QtGui import QIcon
+from thymoma_segmentation_app import ThymomaSegmentationApp
 
-<span class="pl-k">def</span> <span class="pl-en">main</span>():
-    <span class="pl-s1">app</span> <span class="pl-c1">=</span> <span class="pl-en">QApplication</span>(<span class="pl-s1">sys</span>.<span class="pl-c1">argv</span>)
+def main():
+    app = QApplication(sys.argv)
     
-    <span class="pl-c"># 设置应用程序 ID（Windows）</span>
-    <span class="pl-k">if</span> <span class="pl-s1">sys</span>.<span class="pl-c1">platform</span> <span class="pl-c1">==</span> <span class="pl-s">'win32'</span>:
-        <span class="pl-s1">myappid</span> <span class="pl-c1">=</span> <span class="pl-s">'company.product.subproduct.version'</span>  <span class="pl-c"># 自定义的应用程序 ID</span>
-        <span class="pl-s1">ctypes</span>.<span class="pl-c1">windll</span>.<span class="pl-c1">shell32</span>.<span class="pl-c1">SetCurrentProcessExplicitAppUserModelID</span>(<span class="pl-s1">myappid</span>)
+    # 设置应用程序 ID（Windows）
+    if sys.platform == 'win32':
+        myappid = 'company.product.subproduct.version'  # 自定义的应用程序 ID
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
     
-    <span class="pl-c"># 设置应用程序图标</span>
-    <span class="pl-s1">app_icon</span> <span class="pl-c1">=</span> <span class="pl-en">QIcon</span>(<span class="pl-s">"path/to/your/icon.ico"</span>)
-    <span class="pl-s1">app</span>.<span class="pl-c1">setWindowIcon</span>(<span class="pl-s1">app_icon</span>)
+    # 设置应用程序图标
+    app_icon = QIcon("path/to/your/icon.ico")
+    app.setWindowIcon(app_icon)
     
-    <span class="pl-s1">window</span> <span class="pl-c1">=</span> <span class="pl-en">ThymomaSegmentationApp</span>()
-    <span class="pl-s1">window</span>.<span class="pl-c1">show</span>()
-    <span class="pl-s1">sys</span>.<span class="pl-c1">exit</span>(<span class="pl-s1">app</span>.<span class="pl-c1">exec_</span>())
+    window = ThymomaSegmentationApp()
+    window.show()
+    sys.exit(app.exec_())
 
-<span class="pl-k">if</span> <span class="pl-s1">__name__</span> <span class="pl-c1">==</span> <span class="pl-s">'__main__'</span>:
-    <span class="pl-en">main</span>()</pre></div>
+if __name__ == '__main__':
+    main()
+</code></pre>
 <p>4，为了确保图标文件被正确打包和加载，您可以创建一个资源文件:</p>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># resources.py</span>
-<span class="pl-k">import</span> <span class="pl-s1">os</span>
-<span class="pl-k">import</span> <span class="pl-s1">sys</span>
+<pre lang="python" class="notranslate"><code class="notranslate"># resources.py
+import os
+import sys
 
-<span class="pl-k">def</span> <span class="pl-en">get_resource_path</span>(<span class="pl-s1">relative_path</span>):
-    <span class="pl-s">"""获取资源文件的绝对路径"""</span>
-    <span class="pl-k">if</span> <span class="pl-en">hasattr</span>(<span class="pl-s1">sys</span>, <span class="pl-s">'_MEIPASS'</span>):
-        <span class="pl-c"># PyInstaller 创建临时文件夹，将路径存储在 _MEIPASS 中</span>
-        <span class="pl-s1">base_path</span> <span class="pl-c1">=</span> <span class="pl-s1">sys</span>.<span class="pl-c1">_MEIPASS</span>
-    <span class="pl-k">else</span>:
-        <span class="pl-s1">base_path</span> <span class="pl-c1">=</span> <span class="pl-s1">os</span>.<span class="pl-c1">path</span>.<span class="pl-c1">abspath</span>(<span class="pl-s">"."</span>)
+def get_resource_path(relative_path):
+    """获取资源文件的绝对路径"""
+    if hasattr(sys, '_MEIPASS'):
+        # PyInstaller 创建临时文件夹，将路径存储在 _MEIPASS 中
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.abspath(".")
     
-    <span class="pl-k">return</span> <span class="pl-s1">os</span>.<span class="pl-c1">path</span>.<span class="pl-c1">join</span>(<span class="pl-s1">base_path</span>, <span class="pl-s1">relative_path</span>)</pre></div>
+    return os.path.join(base_path, relative_path)
+</code></pre>
 <p>5，然后在应用程序中使用这个函数:</p>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c"># thymoma_segmentation_app.py</span>
-<span class="pl-k">from</span> <span class="pl-s1">resources</span> <span class="pl-k">import</span> <span class="pl-s1">get_resource_path</span>
+<pre lang="python" class="notranslate"><code class="notranslate"># thymoma_segmentation_app.py
+from resources import get_resource_path
 
-<span class="pl-k">class</span> <span class="pl-v">ThymomaSegmentationApp</span>(<span class="pl-v">QMainWindow</span>):
-    <span class="pl-k">def</span> <span class="pl-en">__init__</span>(<span class="pl-s1">self</span>):
-        <span class="pl-en">super</span>().<span class="pl-c1">__init__</span>()
-        <span class="pl-c"># ...</span>
+class ThymomaSegmentationApp(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        # ...
         
-        <span class="pl-c"># 使用资源路径加载图标</span>
-        <span class="pl-s1">icon_path</span> <span class="pl-c1">=</span> <span class="pl-en">get_resource_path</span>(<span class="pl-s">"icon.ico"</span>)
-        <span class="pl-s1">self</span>.<span class="pl-c1">setWindowIcon</span>(<span class="pl-en">QIcon</span>(<span class="pl-s1">icon_path</span>))
+        # 使用资源路径加载图标
+        icon_path = get_resource_path("icon.ico")
+        self.setWindowIcon(QIcon(icon_path))
         
-        <span class="pl-c"># ...</span></pre></div>
+        # ...
+</code></pre>
 <p>6，如果您想要更完整的图标支持，可以创建一个 .rc 文件:</p>
 <pre class="notranslate"><code class="notranslate">// app.rc
 IDI_ICON1               ICON    DISCARDABLE     "icon.ico"
@@ -224,12 +228,13 @@ IDI_ICON1               ICON    DISCARDABLE     "icon.ico"
 <pre class="notranslate"><code class="notranslate">pyrcc5 app.rc -o app_rc.py
 </code></pre>
 <p>7，最后，在打包时包含所有必要的文件:</p>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-s1">pyinstaller</span> <span class="pl-c1">-</span><span class="pl-c1">-</span><span class="pl-s1">name</span><span class="pl-c1">=</span><span class="pl-v">ThymomaSegmentation</span> <span class="pl-c1">^</span>
-            <span class="pl-c1">-</span><span class="pl-c1">-</span><span class="pl-s1">windowed</span> <span class="pl-c1">^</span>
-            <span class="pl-c1">-</span><span class="pl-c1">-</span><span class="pl-s1">icon</span><span class="pl-c1">=</span><span class="pl-s1">icon</span>.<span class="pl-c1">ico</span> <span class="pl-c1">^</span>
-            <span class="pl-c1">-</span><span class="pl-c1">-</span><span class="pl-s1">add</span><span class="pl-c1">-</span><span class="pl-s1">data</span> <span class="pl-s">"icon.ico;."</span> <span class="pl-c1">^</span>
-            <span class="pl-c1">-</span><span class="pl-c1">-</span><span class="pl-s1">add</span><span class="pl-c1">-</span><span class="pl-s1">data</span> <span class="pl-s">"app_rc.py;."</span> <span class="pl-c1">^</span>
-            <span class="pl-s1">main</span>.<span class="pl-c1">py</span></pre></div>
+<pre lang="python" class="notranslate"><code class="notranslate">pyinstaller --name=ThymomaSegmentation ^
+            --windowed ^
+            --icon=icon.ico ^
+            --add-data "icon.ico;." ^
+            --add-data "app_rc.py;." ^
+            main.py
+</code></pre>
 <p>完整目录结构</p>
 <p>your_project/<br>
 │<br>
